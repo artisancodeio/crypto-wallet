@@ -1,0 +1,94 @@
+spring:
+  application:
+    name: cryto-wallet
+
+# H2 Connection String
+  datasource:
+    url: jdbc:h2:mem:crypto-wallet;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: password
+    driverClassName: org.h2.Driver
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 100
+          batch_versioned_data: true
+        order_inserts: true
+        order_updates: true
+
+# Redis Cache Configurations
+  cache:
+    type: redis
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+      timeout: 2000ms
+  redis:
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+
+# Actuator Configurations
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+# Hibernate Configurations
+hibernate:
+  jdbc:
+    batch_versioned_data: true
+
+# Resilience4j
+resilience4j:
+  retry:
+    coin-cap:
+      max-attempts: 3
+      wait-duration: 200ms
+      enable-exponential-backoff: true
+      exponential-backoff-multiplier: 2
+      retry-exceptions:
+        - org.springframework.web.client.RestClientException
+
+# Price Provider
+coin-cap:
+  http:
+    connect-timeout: 2000
+    read-timeout: 2000
+  api:
+    base-url: https://rest.coincap.io/v3
+    token: # insert token here
+
+# Price Update Configuration
+price-update:
+  chunk-size: 10
+  interval-ms: 30000
+  timeout-seconds: 5
+  persist-batch-size: 100
+
+
+# Logs
+logging:
+  level:
+    root: INFO
+    org.springframework: WARN
+    org.hibernate: WARN
+    org.springframework.web: INFO
+    ch.swisspost.cryto_wallet: INFO
+
+
+
