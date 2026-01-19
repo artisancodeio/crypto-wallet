@@ -1,0 +1,142 @@
+{
+  "info": {
+    "_postman_id": "b5cba688-30e0-4fd7-b6ed-c61d330518d2",
+    "name": "Crypt Wallet API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "10471674"
+  },
+  "item": [
+    {
+      "name": "Create Wallet",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"email\": \"ruben@email.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/wallets",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "wallets"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Wallet Simulation",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"assets\": [\n    {\n      \"symbol\": \"BTC\",\n      \"quantity\": 1,\n      \"value\": 74391.00\n    },\n    {\n      \"symbol\": \"ETH\", \n      \"quantity\": 4.25,\n      \"value\": 15310.71\n    }\n  ]\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/simulation?date=2025-01-05",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "simulation"
+          ],
+          "query": [
+            {
+              "key": "date",
+              "value": "2025-01-05"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Asset To Wallet",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"symbol\": \"ETH\",\n    \"price\": 10.00000000,\n    \"quantity\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/wallets/2869a71e-2592-415f-a252-cffc871f1a02/assets",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "wallets",
+            "2869a71e-2592-415f-a252-cffc871f1a02",
+            "assets"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Wallet Info",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/wallets/6b5e77be-a8e4-4509-bbe9-3065d60cac11",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "wallets",
+            "6b5e77be-a8e4-4509-bbe9-3065d60cac11"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
