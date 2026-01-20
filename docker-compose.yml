@@ -1,7 +1,8 @@
+version: "3.9"
+
 services:
   redis:
     image: redis:7
-    container_name: redis
     ports:
       - "6379:6379"
     command: ["redis-server", "--appendonly", "yes"]
@@ -9,7 +10,7 @@ services:
       - redis-data:/data
     restart: always
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD", "redis-cli", "-h", "localhost", "ping"]
       interval: 5s
       timeout: 3s
       retries: 5
